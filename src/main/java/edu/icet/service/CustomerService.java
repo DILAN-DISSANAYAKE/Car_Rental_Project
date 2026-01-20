@@ -16,8 +16,9 @@ public class CustomerService {
     final ModelMapper modelMapper;
 
     public CustomerDTO getCustomer(String id) {
-        Customer customer = customerRepository.findById(id).orElse(null);
-        return customer!=null?modelMapper.map(customer,CustomerDTO.class):null;
+        return customerRepository.findById(id)
+                .map(customer-> modelMapper.map(customer,CustomerDTO.class))
+                .orElse(null);
     }
 
     public String addCustomer(CustomerDTO customerDTO) {

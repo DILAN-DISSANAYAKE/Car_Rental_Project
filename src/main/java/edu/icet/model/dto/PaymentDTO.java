@@ -9,7 +9,8 @@ import lombok.*;
 @ToString
 public class PaymentDTO {
     private String paymentId;
-    private BookingDTO bookingDTO;
+    private String bookingId;
+    private String paymentType;
     private String paymentMethod;
     private String paymentDate;
     private Double amount;

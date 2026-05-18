@@ -3,7 +3,7 @@ package edu.icet.model.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.ManyToOne;
 import lombok.*;
 
 @Getter
@@ -15,9 +15,10 @@ import lombok.*;
 public class Payment {
     @Id
     private String paymentId;
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "booking_id")
     private Booking booking;
+    private String paymentType;
     private String paymentMethod;
     private String paymentDate;
     private Double amount;

@@ -1,5 +1,6 @@
 package edu.icet.model.dto;
 
+import edu.icet.model.enums.FuelType;
 import lombok.*;
 
 @Getter
@@ -12,7 +13,10 @@ public class CarDTO {
     private String brand;
     private Integer seatingCapacity;
     private String model;
-    private String fuelType;
+    private FuelType fuelType;
     private Double pricePerDay;
     private String status;
+    private String imageUrl;
+    private String transmission;
+    private Integer quantity;
 }

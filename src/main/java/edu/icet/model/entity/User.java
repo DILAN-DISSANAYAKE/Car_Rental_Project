@@ -1,6 +1,10 @@
 package edu.icet.model.entity;
 
+import edu.icet.model.enums.Role;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import lombok.*;
 
@@ -13,8 +17,16 @@ import lombok.*;
 public class User {
     @Id
     private String userId;
-    private String userName;
-    private String password;
+    
+    @Column(unique = true)
     private String email;
-    private String role;
+    
+    private String name;
+    
+    private String profilePictureUrl;
+    
+    @Enumerated(EnumType.STRING)
+    private Role role;
+    
+    private Boolean isBanned = false;
 }

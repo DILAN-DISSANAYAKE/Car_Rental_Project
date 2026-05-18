@@ -1,5 +1,6 @@
 package edu.icet.model.dto;
 
+import edu.icet.model.enums.Role;
 import lombok.*;
 
 @Getter
@@ -9,8 +10,9 @@ import lombok.*;
 @ToString
 public class UserDTO {
     private String userId;
-    private String userName;
-    private String password;
+    private String name;
     private String email;
-    private String role;
+    private String profilePictureUrl;
+    private Role role;
+    private Boolean isBanned = false;
 }

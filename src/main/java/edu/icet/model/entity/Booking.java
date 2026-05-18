@@ -20,13 +20,16 @@ public class Booking {
     private Car car;
     @ManyToOne
     @JoinColumn(name = "customer_id")
-    private Customer customer;
+    private User customer;
     @ManyToOne
     @JoinColumn(name = "driver_id")
-    private Driver driver;
+    private User driver;
     private String startDate;
     private String endDate;
     private Double totalPrice;
+    private Double amountPaid;
+    private Double balanceDue;
     private Boolean withDriver;
+    private Boolean premiumDriver;
     private String bookingStatus;
 }

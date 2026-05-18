@@ -1,6 +1,9 @@
 package edu.icet.model.entity;
 
+import edu.icet.model.enums.FuelType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import lombok.*;
 
@@ -16,7 +19,11 @@ public class Car {
     private String brand;
     private Integer seatingCapacity;
     private String model;
-    private String fuelType;
+    @Enumerated(EnumType.STRING)
+    private FuelType fuelType;
     private Double pricePerDay;
     private String status;
+    private String imageUrl;
+    private String transmission;
+    private Integer quantity;
 }
